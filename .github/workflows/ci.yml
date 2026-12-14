@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The crate resolves tnet-core through the ../vidi-node sibling checkout,
+# and tnet-core itself resolves pow2-pcg64 through ../vidi-kernels, so the
+# ci fetches both repositories beside the checkout before cargo loads the
+# workspace. Both clones are pinned to released revisions (tags v0.1.1),
+# bumped together with each release - the same contract the sdk and node
+# ci files already honor.
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: checkout the sibling repositories the manifest references
+        run: |
+          git clone --depth 1 --branch v0.1.1 https://github.com/vidichain/vidi-node ../vidi-node
+          git clone --depth 1 --branch v0.1.1 https://github.com/vidichain/vidi-kernels ../vidi-kernels
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo test
+        run: cargo test
+      - name: clippy
+        run: cargo clippy

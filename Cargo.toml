@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/vidi-acta"]
+
+[profile.release]
+opt-level = 3
+
+# vidi-acta — machine receipts standard (application repo: "machine actions
+# leave signed traces"). Implements the acta.v1 and acta.v2 receipt
+# formats: an agent signs a canonical record of what it did, and anyone can
+# verify the signature. Agency must be paid for with traceability — this
+# is that traceability, in one file.

@@ -1,0 +1,24 @@
+[package]
+name = "vidi-acta"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/vidichain/vidi-acta"
+homepage = "https://vidichain.com"
+description = "acta.v1/v2 signed machine receipts for VIDI: canonical record + ML-DSA-87 signature"
+keywords = ["machine-receipts", "ml-dsa-87", "post-quantum", "attestation"]
+categories = ["cryptography", "command-line-utilities"]
+
+[[bin]]
+name = "vidi-acta"
+path = "src/main.rs"
+
+[dependencies]
+tnet-core = { path = "../../../vidi-node/crates/tnet-core" }
+sha2 = "0.10"
+serde_json = "1"
+zeroize = "1"
+getrandom = "0.4"
+
+[lints.rust]
+unsafe_code = "forbid"
